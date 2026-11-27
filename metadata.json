@@ -1,0 +1,6 @@
+{
+  "name": "BioKita — Link in Bio Instagram",
+  "description": "Halaman Link-in-Bio modern, estetik, dan responsif khusus untuk bio Instagram dengan fitur live edit dan penyimpanan lokal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

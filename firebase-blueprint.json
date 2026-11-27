@@ -1,0 +1,156 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil akun privat pengguna yang masuk menggunakan Google Authentication.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Firebase Auth pemilik akun."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254,
+          "description": "Alamat email privat dari akun Google pengguna."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Nama tampilan akun Google."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL foto profil Google."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen akun."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir dokumen akun."
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "BioProfile": {
+      "title": "BioProfile",
+      "description": "Informasi profil publik pada halaman Link-in-Bio.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Nama tampilan kreator pada halaman bio."
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Username Instagram tanpa awalan @."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Deskripsi bio singkat."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "URL atau Data URL gambar avatar terkompresi."
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Status lencana centang biru."
+        }
+      },
+      "required": ["displayName", "username", "bio", "avatarUrl", "verified"]
+    },
+    "SocialLinks": {
+      "title": "SocialLinks",
+      "description": "Tautan media sosial cepat pada halaman bio.",
+      "type": "object",
+      "properties": {
+        "instagram": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "tiktok": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "youtube": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        }
+      },
+      "required": ["instagram", "tiktok", "youtube", "whatsapp", "email"]
+    },
+    "BioPage": {
+      "title": "BioPage",
+      "description": "Halaman Link-in-Bio lengkap milik pengguna yang tersimpan di Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID pemilik halaman bio."
+        },
+        "profile": {
+          "type": "object",
+          "$ref": "#/entities/BioProfile",
+          "description": "Data profil tampilan publik."
+        },
+        "socials": {
+          "type": "object",
+          "$ref": "#/entities/SocialLinks",
+          "description": "Daftar tautan media sosial cepat."
+        },
+        "links": {
+          "type": "array",
+          "description": "Daftar kartu tautan utama (maksimal 30 tautan)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan halaman bio."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir halaman bio."
+        }
+      },
+      "required": ["ownerId", "profile", "socials", "links", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Dokumen akun privat milik pengguna yang diautentikasi (akses hanya pemilik)."
+    },
+    "/bioPages/{pageId}": {
+      "schema": {
+        "$ref": "#/entities/BioPage"
+      },
+      "description": "Dokumen halaman Link-in-Bio yang dapat dibaca via tautan langsung (get) dan hanya bisa diubah oleh pemiliknya."
+    }
+  }
+}
